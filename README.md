@@ -1,39 +1,74 @@
-Coinbase Analytics Take-Home
+🟦 Coinbase Market Data Pipeline
 
-This project implements a small analytics pipeline that pulls hourly BTC and ETH candles from the Coinbase Exchange API, loads them into a DuckDB warehouse, runs data-quality checks, computes summary statistics, and produces visualizations and CSV reports.
+A lightweight analytics pipeline that fetches hourly BTC and ETH market data from the Coinbase Exchange API, loads it into a DuckDB warehouse, performs data-quality validation, computes analytics, and generates reproducible outputs including CSVs and visualizations.
 
-The goal is to demonstrate clean engineering practices, reproducible analytics, and structured thinking across ingestion, validation, transformation, and analysis.
+This project demonstrates strong engineering fundamentals across ingestion, validation, transformation, and analysis.
+Part 2 includes a written investigation of a volume discrepancy scenario and outlines a structured data-quality strategy based on real ETL and reconciliation experience.
 
-The repository also includes Part 2 in PART2.md, where I walk through the investigation of a volume discrepancy, outline systematic debugging steps, and propose preventive data-quality safeguards based on real experience building reconciliation and ETL workflows.
+🗂️ Table of Contents
+
+Overview
 
 Project Features
-Data Ingestion
 
-Pulls hourly OHLCV candles for BTC-USD and ETH-USD
+Project Structure
+
+How to Run
+
+Data-Quality Checks
+
+Part 2: Data-Quality Analysis
+
+Skills Demonstrated
+
+📘 Overview
+
+This pipeline performs the following:
+
+Ingests hourly OHLCV candles from the Coinbase Exchange API
+
+Normalizes and stores data in DuckDB
+
+Runs a series of validation checks to surface data-quality issues
+
+Computes analytics such as summary statistics, hourly patterns, and rolling correlations
+
+Saves visual outputs to the outputs/ directory
+
+Documents the investigation and prevention strategy for a real-world data discrepancy scenario
+
+The structure emphasizes modularity, reproducibility, and clarity — similar to internal analytics workflows used in trading, risk, and financial engineering teams.
+
+⚙️ Project Features
+📥 Data Ingestion
+
+Fetches hourly BTC-USD and ETH-USD candles
 
 Converts timestamps to UTC
 
-Computes an average price per hour
+Computes hourly average price
 
-Warehouse Layer
+Uses clean, modular API ingestion logic
 
-Stores normalized candles in DuckDB
+🏛️ Warehouse Layer
 
-Recreates a simple analytical table for repeatable querying
+Stores normalized data in a DuckDB database
 
-Analysis
+Rebuilds analytical tables for consistent querying
+
+📊 Analysis
 
 Summary statistics per asset
 
-Hourly volume patterns
+Hourly volume behavior
 
-Rolling correlation between BTC and ETH hourly returns
+Rolling correlation of hourly returns between BTC and ETH
 
-Automated data-quality checks for duplicates, non-positive prices, and missing hours
+Visualization of price and volume trends
 
-Outputs
+📁 Outputs
 
-Saved in the outputs/ folder:
+Generated in the outputs/ folder:
 
 summary_stats.csv
 hourly_volume_pattern.csv
@@ -41,8 +76,8 @@ rolling_corr.csv
 volume.png
 price.png
 
-Project Structure
-coinbase-analytics-takehome/
+🧱 Project Structure
+coinbase-market-data-pipeline/
 │
 ├── src/
 │   ├── config.py
@@ -59,14 +94,11 @@ coinbase-analytics-takehome/
 ├── PART2.md
 └── README.md
 
-How to Run the Pipeline
+🚀 How to Run the Pipeline
 1. Create a virtual environment
 python -m venv .venv
 
-2. Activate it
-
-Windows (cmd):
-
+2. Activate it (Windows)
 .venv\Scripts\activate
 
 3. Install dependencies
@@ -76,46 +108,48 @@ pip install -r requirements.txt
 python -m src.main
 
 
-When it finishes, check the outputs/ directory for CSV summaries and PNG visualizations.
+All outputs will appear in:
 
-Data-Quality Checks Performed
+outputs/
 
-The pipeline automatically checks for:
+🔎 Data-Quality Checks
+
+The pipeline automatically validates the dataset and flags common issues:
 
 Duplicate (product_id, timestamp) rows
 
-Non-positive prices
+Non-positive pricing
 
 Missing hourly intervals per asset
 
-These checks help detect ingestion gaps or transformation issues early, similar to the reconciliation and pipeline validation strategies used in real analytics systems.
+These checks mirror simple but effective validation layers used in data engineering and finance analytics pipelines to catch ingestion drift and schema inconsistencies early.
 
-Part 2: Data-Quality Analysis
+📝 Part 2: Data-Quality Analysis
 
-See PART2.md for a full written response covering:
+See PART2.md for a detailed write-up that covers:
 
-Root Cause Analysis
+Root cause examination of a $3B vs. $2.8B volume discrepancy
 
-Systematic Investigation Plan
+A step-by-step investigation strategy
 
-Prevention Strategy
+A prevention plan with validation layers and monitoring
 
-The write-up ties back to practical experience building ETL flows, reconciliation tools, and financial dashboards.
+The analysis draws on practical experience with ETL processes, financial reconciliations, and model validation workflows.
 
-Skills Demonstrated
+🧠 Skills Demonstrated
 
 Python data engineering
 
 API ingestion and normalization
 
-DuckDB analytical modeling
+DuckDB analytics modeling
 
-Data-quality validation
+Data-quality validation and reconciliation logic
 
 Financial data analysis
 
-Pipeline structure and modularization
+Modular, maintainable pipeline design
 
-Clear communication through documentation
+Clear documentation and communication
 
-This project reflects the same engineering approach I used while building ETL workflows, reconciliation systems, and financial analytics dashboards at JPMorgan, Ascendion, and Coca Cola.
+This project reflects the same engineering mindset used in previous work involving ETL pipelines, reconciliation tools, and financial reporting dashboards at JPMorgan, Ascendion, and Coca Cola.
