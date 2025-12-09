@@ -61,7 +61,13 @@ Generated in the `outputs/` folder:
 - `price.png`  
 
 ---
+## 📊 Interactive Dashboard 
 
+Built a live dashboard using **Streamlit** and **Plotly**.
+- **Live Pipeline Control:** Trigger a fresh data pull directly from the UI without running scripts manually.
+- **Dual-Axis Charts:** Overlay Price vs. Volume to see market depth.
+- **Drill-Downs:** Interactive tabs for Data Quality reports.
+---
 ## 🧱 Project Structure
 ```
 coinbase-market-data-pipeline/
@@ -73,6 +79,7 @@ coinbase-market-data-pipeline/
 │   ├── analyze.py
 │   ├── visualize.py
 │   └── main.py
+    └── dashboard.py
 │
 ├── outputs/
 │   └── (generated analytics + plots)
@@ -103,7 +110,10 @@ pip install -r requirements.txt
 
 ### 4. Run the pipeline
 ```
-python -m src.main
+This launches the UI where you can trigger the pipeline and visualize data instantly
+streamlit run src/dashboard.py
+OR
+python -m src.main (for termnal only)
 ```
 
 All outputs will appear in:
@@ -130,7 +140,7 @@ These checks mirror validation layers used by data engineering and finance analy
 
 See `PART2.md` for:
 
-- Root‑cause analysis of a three‑billion‑dollar discrepancy  
+- Analysis of discrepancies
 - A structured investigation plan  
 - A long‑term prevention and monitoring strategy  
 
@@ -140,11 +150,9 @@ This analysis draws on experience from ETL pipelines, financial reconciliations,
 
 ## 🧠 Skills Demonstrated
 - Python data engineering  
-- API ingestion and normalization  
-- DuckDB analytics modeling  
 - Data‑quality validation  
 - Financial data analysis  
 - Modular pipeline design  
 - Clear documentation and reasoning  
 
-This project reflects the engineering approach used in past work involving ETL pipelines, reconciliation tools, and financial reporting dashboards.
+This project reflects the engineering approach used in past work involving ETL pipelines, reconciliation tools, and financial reporting dashboards at JPMC and Coca-Cola.
